@@ -23,6 +23,10 @@ jobs:
 
   ruby:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby: ['4.0', '4.1']
     services:
       postgres:
         # 18, not latest: the schema uses uuidv7().
@@ -36,12 +40,12 @@ jobs:
           --health-timeout 5s --health-retries 20
         ports: ["5432:5432"]
     env:
+      MISE_RUBY_VERSION: ${{ matrix.ruby }}
       DATABASE_URL: postgresql://activematrix:activematrix@localhost:5432
       RAILS_ENV: test
     steps:
       - uses: actions/checkout@v7
-      # mise owns the toolchain versions, from mise.toml: the same file used
-      # locally decides which Ruby and which Rust.
+      # The matrix overrides only Ruby; Rust still comes from mise.toml.
       - uses: jdx/mise-action@v4
       - run: bundle install --jobs 4
       - name: Prepare the dummy app's database
@@ -75,6 +79,10 @@ jobs:
   # end to end. Against Synapse: contract.yml.
   system:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby: ['4.0', '4.1']
     services:
       postgres:
         image: postgres:18
@@ -87,6 +95,7 @@ jobs:
           --health-timeout 5s --health-retries 20
         ports: ["5432:5432"]
     env:
+      MISE_RUBY_VERSION: ${{ matrix.ruby }}
       DATABASE_URL: postgresql://activematrix:activematrix@localhost:5432
       CARGO_BUILD_WARNINGS: deny
     steps:

@@ -15,7 +15,12 @@ permissions:
 jobs:
   synapse:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby: ['4.0', '4.1']
     env:
+      MISE_RUBY_VERSION: ${{ matrix.ruby }}
       CARGO_BUILD_WARNINGS: deny
     steps:
       - uses: actions/checkout@v7

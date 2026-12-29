@@ -11,7 +11,7 @@ group :development, :test do
   gem 'guardship', require: false
   gem 'minitest', '~> 6.0'
   gem 'mocha', '~> 3.0', require: false
-  gem 'padded_cell', require: false
+  gem 'padded_cell', '~> 0.6', require: false
   gem 'rails_lens', require: false
   gem 'shuttlebay', require: false
   gem 'webmock', require: false
